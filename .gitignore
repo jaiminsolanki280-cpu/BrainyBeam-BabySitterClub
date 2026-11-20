@@ -1,0 +1,19 @@
+# Virtual Environment
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Django Database
+db.sqlite3
+
+# Collected Static Files
+staticfiles/
+
+# Secret Environment Variables
+.env
+
+# VS Code Settings
+.vscode/
