@@ -1,28 +1,85 @@
 from django.db import models
+from django.contrib.auth.models import User
 
-# Create your models here.
+
+# ==========================================
+# CUSTOMER MODEL
+# ==========================================
 
 class Customer(models.Model):
 
     first_name = models.CharField(max_length=100)
-
     last_name = models.CharField(max_length=100)
-
     email = models.EmailField(unique=True)
-
     phone = models.CharField(max_length=15)
-
     address = models.TextField()
-
     city = models.CharField(max_length=100)
-
     state = models.CharField(max_length=100)
-
     pincode = models.CharField(max_length=10)
 
     created_at = models.DateTimeField(auto_now_add=True)
-
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
+    user = models.OneToOneField(
+    User,
+    on_delete=models.CASCADE,
+    related_name='customer_profile',
+    null=True,
+    blank=True
+)
+
+
+# ==========================================
+# SITTER MODEL
+# ==========================================
+
+class Sitter(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='sitter_profile'
+    )
+
+    name = models.CharField(max_length=150)
+    mobile = models.CharField(max_length=15)
+    address = models.TextField()
+
+    experience = models.PositiveIntegerField(default=0)
+
+    is_available = models.BooleanField(default=True)
+    is_active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+
+# ==========================================
+# CARETAKER MEMBERS MODEL
+# ==========================================
+
+class CareTakerMembers(models.Model):
+
+    sitter = models.ForeignKey(
+        Sitter,
+        on_delete=models.CASCADE,
+        related_name='caretaker_members'
+    )
+
+    member_name = models.CharField(max_length=150)
+    email = models.EmailField(blank=True, null=True)
+    mobile = models.CharField(max_length=15)
+
+    relationship = models.CharField(max_length=100)
+    address = models.TextField(blank=True, null=True)
+    notes = models.TextField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.member_name} - {self.sitter.name}"
