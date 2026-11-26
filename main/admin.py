@@ -1,5 +1,11 @@
 from django.contrib import admin
-from .models import Customer, Sitter, CareTakerMembers
+from .models import (
+    Customer,
+    Sitter,
+    CareTakerMembers,
+    SittersCategory,
+    PlanPrice
+)
 
 
 # ==========================================
@@ -26,7 +32,10 @@ class CustomerAdmin(admin.ModelAdmin):
         'phone',
     )
 
-    list_filter = ('city', 'state')
+    list_filter = (
+        'city',
+        'state',
+    )
 
 
 # ==========================================
@@ -88,4 +97,87 @@ class CareTakerMembersAdmin(admin.ModelAdmin):
     list_filter = (
         'relationship',
         'created_at',
+    )
+
+    list_select_related = (
+        'sitter',
+    )
+
+
+# ==========================================
+# SITTERS CATEGORY ADMIN
+# ==========================================
+
+@admin.register(SittersCategory)
+class SittersCategoryAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'id',
+        'name',
+        'type',
+        'is_active',
+        'created_at',
+    )
+
+    search_fields = (
+        'name',
+        'type',
+        'description',
+    )
+
+    list_filter = (
+        'type',
+        'is_active',
+        'created_at',
+    )
+
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+    )
+
+    ordering = (
+        '-created_at',
+    )
+
+
+# ==========================================
+# PLAN PRICE ADMIN
+# ==========================================
+
+@admin.register(PlanPrice)
+class PlanPriceAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'id',
+        'plan_name',
+        'sitter_category',
+        'price',
+        'duration',
+        'is_active',
+        'created_at',
+    )
+
+    search_fields = (
+        'plan_name',
+        'sitter_category__name',
+    )
+
+    list_filter = (
+        'sitter_category',
+        'is_active',
+        'created_at',
+    )
+
+    list_select_related = (
+        'sitter_category',
+    )
+
+    readonly_fields = (
+        'created_at',
+        'updated_at',
+    )
+
+    ordering = (
+        '-created_at',
     )
