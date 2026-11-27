@@ -154,3 +154,96 @@ class PlanPrice(models.Model):
 
     def __str__(self):
         return f"{self.plan_name} - ₹{self.price}"
+    
+# ==========================================
+# BOOKING MODEL
+# ==========================================
+
+class Booking(models.Model):
+
+    BOOKING_STATUS = [
+        ('pending', 'Pending'),
+        ('confirmed', 'Confirmed'),
+        ('completed', 'Completed'),
+        ('cancelled', 'Cancelled'),
+    ]
+
+    PAYMENT_STATUS = [
+        ('pending', 'Pending'),
+        ('paid', 'Paid'),
+        ('failed', 'Failed'),
+        ('refunded', 'Refunded'),
+    ]
+
+    PAYMENT_METHOD = [
+        ('cash', 'Cash'),
+        ('online', 'Online'),
+    ]
+
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.CASCADE,
+        related_name='bookings'
+    )
+
+    sitter = models.ForeignKey(
+        Sitter,
+        on_delete=models.CASCADE,
+        related_name='bookings'
+    )
+
+    category = models.ForeignKey(
+        SittersCategory,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name='bookings'
+    )
+
+    pricing_plan = models.ForeignKey(
+        PlanPrice,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name='bookings'
+    )
+
+    location = models.TextField()
+
+    start_date = models.DateField()
+
+    end_date = models.DateField()
+
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    payment_method = models.CharField(
+        max_length=20,
+        choices=PAYMENT_METHOD,
+        default='online'
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS,
+        default='pending'
+    )
+
+    booking_status = models.CharField(
+        max_length=20,
+        choices=BOOKING_STATUS,
+        default='pending'
+    )
+
+    transaction_id = models.CharField(
+        max_length=150,
+        blank=True,
+        null=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Booking #{self.id} - {self.customer}"

@@ -4,7 +4,8 @@ from .models import (
     Sitter,
     CareTakerMembers,
     SittersCategory,
-    PlanPrice
+    PlanPrice,
+    Booking,
 )
 
 
@@ -181,3 +182,47 @@ class PlanPriceAdmin(admin.ModelAdmin):
     ordering = (
         '-created_at',
     )
+    
+# ==========================================
+# BOOKING ADMIN
+# ==========================================
+
+@admin.register(Booking)
+class BookingAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'id',
+        'customer',
+        'sitter',
+        'category',
+        'pricing_plan',
+        'start_date',
+        'end_date',
+        'price',
+        'payment_method',
+        'payment_status',
+        'booking_status',
+    )
+
+    search_fields = (
+        'customer__first_name',
+        'customer__last_name',
+        'sitter__name',
+        'transaction_id',
+    )
+
+    list_filter = (
+        'booking_status',
+        'payment_status',
+        'payment_method',
+        'start_date',
+    )
+
+    list_select_related = (
+        'customer',
+        'sitter',
+        'category',
+        'pricing_plan',
+    )
+
+    ordering = ('-created_at',)
