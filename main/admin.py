@@ -202,20 +202,26 @@ class BookingAdmin(admin.ModelAdmin):
         'payment_method',
         'payment_status',
         'booking_status',
+        'created_at',
     )
 
     search_fields = (
         'customer__first_name',
         'customer__last_name',
+        'customer__email',
+        'customer__phone',
         'sitter__name',
         'transaction_id',
     )
 
     list_filter = (
+        'sitter',
+        'customer',
         'booking_status',
         'payment_status',
         'payment_method',
         'start_date',
+        'created_at',
     )
 
     list_select_related = (
@@ -223,6 +229,11 @@ class BookingAdmin(admin.ModelAdmin):
         'sitter',
         'category',
         'pricing_plan',
+    )
+
+    readonly_fields = (
+        'created_at',
+        'updated_at',
     )
 
     ordering = ('-created_at',)

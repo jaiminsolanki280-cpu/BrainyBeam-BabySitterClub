@@ -160,6 +160,17 @@ class PlanPrice(models.Model):
 # ==========================================
 
 class Booking(models.Model):
+    LOCATION_CHOICES = [
+    ('Ahmedabad', 'Ahmedabad'),
+    ('Sanand', 'Sanand'),
+    ('Gandhinagar', 'Gandhinagar'),
+    ('Surat', 'Surat'),
+    ('Vadodara', 'Vadodara'),
+    ('Rajkot', 'Rajkot'),
+    ('Anand', 'Anand'),
+    ('Mehsana', 'Mehsana'),
+    ('Other', 'Other'),
+]
 
     BOOKING_STATUS = [
         ('pending', 'Pending'),
@@ -206,8 +217,10 @@ class Booking(models.Model):
         related_name='bookings'
     )
 
-    location = models.TextField()
-
+    location = models.CharField(
+    max_length=150,
+    choices=LOCATION_CHOICES)
+    
     start_date = models.DateField()
 
     end_date = models.DateField()
@@ -247,3 +260,4 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"Booking #{self.id} - {self.customer}"
+
