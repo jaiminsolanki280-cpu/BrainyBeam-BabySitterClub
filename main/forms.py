@@ -6,6 +6,7 @@ from .models import Customer
 class CustomerRegistrationForm(forms.ModelForm):
 
     password = forms.CharField(
+        min_length=8,
         widget=forms.PasswordInput(attrs={
             'class': 'form-control',
             'placeholder': 'Enter password'
@@ -34,45 +35,23 @@ class CustomerRegistrationForm(forms.ModelForm):
         ]
 
         widgets = {
-            'first_name': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'First name'
-            }),
-            'last_name': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Last name'
-            }),
-            'email': forms.EmailInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Email address'
-            }),
-            'phone': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Mobile number'
-            }),
-            'address': forms.Textarea(attrs={
-                'class': 'form-control',
-                'placeholder': 'Enter your address',
-                'rows': 3
-            }),
-            'city': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'City'
-            }),
-            'state': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'State'
-            }),
-            'pincode': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Pincode'
-            }),
+            'first_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'First name'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Last name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Email address'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Mobile number'}),
+            'address': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter your address', 'rows': 3}),
+            'city': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'City'}),
+            'state': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'State'}),
+            'pincode': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Pincode'}),
         }
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
 
-        if User.objects.filter(email=email).exists():
+        if Customer.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("This email is already registered.")
+
+        if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("This email is already registered.")
 
         return email
