@@ -8,6 +8,14 @@ from django.contrib.auth.models import User
 
 class Customer(models.Model):
 
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='customer_profile',
+        null=True,
+        blank=True
+    )
+
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
@@ -22,13 +30,6 @@ class Customer(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
-    user = models.OneToOneField(
-    User,
-    on_delete=models.CASCADE,
-    related_name='customer_profile',
-    null=True,
-    blank=True
-)
 
 
 # ==========================================

@@ -49,12 +49,20 @@ class CustomerRegistrationForm(forms.ModelForm):
         email = self.cleaned_data.get('email')
 
         if Customer.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("This email is already registered.")
+            raise forms.ValidationError("This email address is already registered.")
 
         if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("This email is already registered.")
+            raise forms.ValidationError("This email address is already registered.")
 
         return email
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone')
+
+        if Customer.objects.filter(phone__iexact=phone).exists():
+            raise forms.ValidationError("This mobile number is already registered.")
+
+        return phone
 
     def clean(self):
         cleaned_data = super().clean()

@@ -1,0 +1,94 @@
+{% extends 'main/base.html' %}
+
+{% block title %}BabySitterClub | Care, with a little more heart{% endblock %}
+
+{% block content %}
+<main>
+    <section class="hero shell">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> A softer way to find childcare</div>
+            <h1>Because your little one deserves <em>the very best.</em></h1>
+            <p class="hero-description">A trusted helping hand can change the whole day. Find caring support that feels right for your family, your routine, and your peace of mind.</p>
+            <div class="hero-actions">
+                <a class="button button-dark" href="{% url 'customer_register' %}">Find your care <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#how-it-works"><span class="play-icon" aria-hidden="true">↓</span> Get to know us</a>
+            </div>
+            <div class="hero-reassurance">
+                <div class="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div>
+                <div><strong>Care starts with a conversation.</strong><span>Thoughtful support, built around you.</span></div>
+            </div>
+        </div>
+        <div class="hero-art" aria-label="A parent sharing a happy moment with their child">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-photo">
+                <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A parent cuddling a young child" fetchpriority="high">
+            </div>
+            <div class="photo-caption"><span class="caption-sparkle" aria-hidden="true">✳</span><span><strong>Little moments matter.</strong><small>Care that feels like your kind of care.</small></span></div>
+            <div class="floating-note"><span class="note-icon" aria-hidden="true">♡</span><span><strong>Here for your family</strong><small>Every step of the way</small></span></div>
+            <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
+            <span class="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
+        </div>
+        <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="trust-strip" aria-label="Our approach">
+        <div class="shell trust-inner">
+            <span>Care that fits real life</span><i></i>
+            <span>People-first, always</span><i></i>
+            <span>Here for the little things</span><i></i>
+            <span>Made for your family</span>
+        </div>
+    </section>
+
+    <section class="intro-section section-space" id="our-promise">
+        <div class="shell intro-grid">
+            <div class="section-kicker reveal"><span>THE CLUB DIFFERENCE</span><i></i></div>
+            <div class="intro-copy reveal">
+                <h2>Finding care should feel <em>good.</em></h2>
+                <p>Because asking for a little help is a big act of love. We’re here to make the search feel more human, the next step feel clearer, and your family feel right at home.</p>
+                <a class="underlined-link" href="{% url 'customer_register' %}">Let’s find your rhythm <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="intro-aside reveal">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p>Good care isn’t one-size-fits-all. It starts with getting to know <em>your</em> family.</p>
+                <span class="aside-caption">A little note from us to you</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps-section section-space" id="how-it-works">
+        <div class="shell">
+            <div class="section-heading reveal">
+                <div><div class="section-kicker"><span>A GOOD PLACE TO BEGIN</span><i></i></div><h2>Care, without the <em>complicated.</em></h2></div>
+                <p>Small steps, real conversations, and support that fits the way your family lives.</p>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card reveal">
+                    <span class="step-number">01</span><div class="step-icon step-icon-peach" aria-hidden="true">✳</div>
+                    <h3>Tell us what matters</h3><p>Share a little about your family, your routine, and the kind of help that would make life easier.</p>
+                    <span class="step-flourish" aria-hidden="true">↗</span>
+                </article>
+                <article class="step-card reveal">
+                    <span class="step-number">02</span><div class="step-icon step-icon-green" aria-hidden="true">♡</div>
+                    <h3>Explore your options</h3><p>Take your time getting to know the care options and people that feel like the right fit.</p>
+                    <span class="step-flourish" aria-hidden="true">↗</span>
+                </article>
+                <article class="step-card reveal">
+                    <span class="step-number">03</span><div class="step-icon step-icon-yellow" aria-hidden="true">☼</div>
+                    <h3>Feel good about next</h3><p>Start a conversation, find your rhythm, and make a little more room for what matters.</p>
+                    <span class="step-flourish" aria-hidden="true">↗</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-section">
+        <div class="shell closing-card reveal">
+            <div class="closing-decoration" aria-hidden="true"><span>✳</span><span>♡</span><span>✦</span></div>
+            <div class="closing-copy"><span class="closing-kicker">YOUR FAMILY, YOUR KIND OF CARE</span><h2>A little more support.<br><em>A lot more breathing room.</em></h2><p>We’d love to help you find your next good thing.</p></div>
+            <a class="button button-light" href="{% url 'customer_register' %}">Let’s get started <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+</main>
+{% endblock %}

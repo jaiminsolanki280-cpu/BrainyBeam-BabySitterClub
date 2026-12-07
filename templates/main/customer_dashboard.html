@@ -1,0 +1,121 @@
+{% extends 'main/base.html' %}
+
+{% block title %}My space | BabySitterClub{% endblock %}
+
+{% block content %}
+<main class="dashboard-page">
+    <section class="dashboard-welcome shell">
+        <div class="dashboard-welcome-copy">
+            <span class="dashboard-eyebrow"><span></span> YOUR LITTLE CORNER OF THE CLUB</span>
+            <h1>Welcome back,<br><em>{{ customer.first_name|default:user.first_name|default:user.username }}.</em></h1>
+            <p>We’re glad you’re here. Your family’s care journey starts with what matters most to you.</p>
+            <a class="button button-light" href="{% url 'home' %}#how-it-works">Explore the club <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="dashboard-welcome-art" aria-hidden="true">
+            <div class="dashboard-sun"></div>
+            <div class="dashboard-heart">♡</div>
+            <div class="dashboard-art-note"><span>✳</span> Here for your family</div>
+        </div>
+        <span class="dashboard-welcome-orbit orbit-a" aria-hidden="true"></span>
+        <span class="dashboard-welcome-orbit orbit-b" aria-hidden="true"></span>
+    </section>
+
+    <section class="dashboard-content shell">
+        {% if messages %}
+            <div class="auth-messages dashboard-messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="dashboard-stat-grid">
+            <article class="dashboard-stat reveal">
+                <span class="dashboard-stat-icon stat-icon-peach" aria-hidden="true">♡</span>
+                <span class="dashboard-stat-label">YOUR MEMBERSHIP</span>
+                <strong>Part of the club</strong>
+                <small>{% if customer %}Since {{ customer.created_at|date:"F Y" }}{% else %}Your account is ready{% endif %}</small>
+            </article>
+            <article class="dashboard-stat reveal">
+                <span class="dashboard-stat-icon stat-icon-green" aria-hidden="true">⌖</span>
+                <span class="dashboard-stat-label">YOUR HOME BASE</span>
+                <strong>{% if customer %}{{ customer.city }}{% else %}Your family{% endif %}</strong>
+                <small>{% if customer %}{{ customer.state }}{% else %}A good place to begin{% endif %}</small>
+            </article>
+            <article class="dashboard-stat reveal">
+                <span class="dashboard-stat-icon stat-icon-yellow" aria-hidden="true">✳</span>
+                <span class="dashboard-stat-label">CARE JOURNEY</span>
+                <strong>{{ booking_count }} booking{{ booking_count|pluralize }}</strong>
+                <small>{% if booking_count %}Your care, all in one place{% else %}Ready when you are{% endif %}</small>
+            </article>
+        </div>
+
+        <div class="dashboard-columns">
+            <section class="dashboard-panel bookings-panel reveal">
+                <div class="dashboard-panel-heading">
+                    <div>
+                        <span class="section-kicker"><span>YOUR CARE JOURNEY</span><i></i></span>
+                        <h2>Bookings &amp; <em>moments.</em></h2>
+                    </div>
+                    <span class="panel-count">{{ booking_count|stringformat:"02d" }}</span>
+                </div>
+                {% if bookings %}
+                    <div class="booking-list">
+                        {% for booking in bookings %}
+                            <article class="booking-card">
+                                <span class="booking-date">
+                                    <strong>{{ booking.start_date|date:"d" }}</strong>
+                                    <small>{{ booking.start_date|date:"M" }}</small>
+                                </span>
+                                <div class="booking-details">
+                                    <h3>{{ booking.category.name|default:"Childcare booking" }}</h3>
+                                    <p>With {{ booking.sitter.name }} <span aria-hidden="true">·</span> {{ booking.location }}</p>
+                                    <small>{{ booking.start_date|date:"M j" }} – {{ booking.end_date|date:"M j, Y" }}</small>
+                                </div>
+                                <div class="booking-meta">
+                                    <span class="booking-status status-{{ booking.booking_status }}">{{ booking.get_booking_status_display }}</span>
+                                    <strong>₹{{ booking.price }}</strong>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="booking-empty">
+                        <span class="empty-flower" aria-hidden="true">✳</span>
+                        <h3>Your next chapter starts whenever you’re ready.</h3>
+                        <p>No bookings yet. Take a look around and explore the kind of support that could make your days feel a little lighter.</p>
+                        <a class="underlined-link" href="{% url 'home' %}#how-it-works">See how it works <span aria-hidden="true">↗</span></a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <aside class="dashboard-side">
+                <section class="profile-card reveal">
+                    <div class="profile-card-heading">
+                        <span class="profile-avatar" aria-hidden="true">{{ customer.first_name|default:user.first_name|default:user.username|first|upper }}</span>
+                        <div>
+                            <span class="profile-label">YOUR FAMILY PROFILE</span>
+                            <h2>{{ customer.first_name|default:user.first_name|default:user.username }}{% if customer.last_name %} {{ customer.last_name }}{% endif %}</h2>
+                        </div>
+                    </div>
+                    <div class="profile-divider"></div>
+                    <dl class="profile-details">
+                        <div><dt>Email</dt><dd>{{ customer.email|default:user.email }}</dd></div>
+                        {% if customer %}
+                            <div><dt>Phone</dt><dd>{{ customer.phone }}</dd></div>
+                            <div><dt>Location</dt><dd>{{ customer.city }}, {{ customer.state }}</dd></div>
+                        {% endif %}
+                    </dl>
+                    <span class="profile-footnote"><span aria-hidden="true">✳</span> Your details stay close to home.</span>
+                </section>
+                <section class="dashboard-note reveal">
+                    <span class="note-sparkle" aria-hidden="true">✦</span>
+                    <span class="note-kicker">A LITTLE REMINDER</span>
+                    <p>You don’t have to do it all alone. We’re here to help you find your village.</p>
+                    <a href="{% url 'home' %}#our-promise">Our promise <span aria-hidden="true">↗</span></a>
+                </section>
+            </aside>
+        </div>
+    </section>
+</main>
+{% endblock %}

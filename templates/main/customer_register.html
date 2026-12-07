@@ -1,360 +1,112 @@
-{% load static %}
+{% extends 'main/base.html' %}
 
-<!DOCTYPE html>
+{% block title %}Create your account | BabySitterClub{% endblock %}
 
-<html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Customer Registration | BabySitterClub\</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: 'Inter', sans-serif;
-        background: #f4f6fb;
-        min-height: 100vh;
-        padding: 45px 15px;
-    }
-
-    .register-wrapper {
-        max-width: 1050px;
-        margin: auto;
-        background: #ffffff;
-        border-radius: 22px;
-        overflow: hidden;
-        box-shadow: 0 20px 60px rgba(25, 35, 65, 0.10);
-        display: grid;
-        grid-template-columns: 0.85fr 1.5fr;
-    }
-
-    .register-sidebar {
-        background: linear-gradient(145deg, #172554, #2563eb);
-        color: white;
-        padding: 55px 35px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .brand {
-        font-size: 25px;
-        font-weight: 800;
-        margin-bottom: 45px;
-    }
-
-    .register-sidebar h1 {
-        font-size: 34px;
-        font-weight: 800;
-        line-height: 1.3;
-        margin-bottom: 18px;
-    }
-
-    .register-sidebar p {
-        color: #dbeafe;
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .feature {
-        margin-top: 35px;
-        font-size: 14px;
-        line-height: 2.5;
-    }
-
-    .register-content {
-        padding: 45px 50px;
-    }
-
-    .register-content h2 {
-        color: #172554;
-        font-size: 27px;
-        font-weight: 800;
-    }
-
-    .subtitle {
-        color: #8992a5;
-        font-size: 13px;
-        margin: 8px 0 30px;
-    }
-
-    .section-title {
-        font-size: 12px;
-        font-weight: 800;
-        color: #2563eb;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin: 25px 0 15px;
-    }
-
-    .form-label {
-        font-size: 12px;
-        font-weight: 700;
-        color: #344054;
-        margin-bottom: 7px;
-    }
-
-    .form-control {
-        border: 1px solid #e2e7f0;
-        border-radius: 9px;
-        padding: 12px 13px;
-        font-size: 13px;
-        background: #fafbfe;
-        transition: 0.3s;
-    }
-
-    .form-control:focus {
-        border-color: #2563eb;
-        background: white;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
-    }
-
-    textarea.form-control {
-        resize: vertical;
-    }
-
-    .password-wrapper {
-        position: relative;
-    }
-
-    .password-wrapper .form-control {
-        padding-right: 65px;
-    }
-
-    .toggle-password {
-        position: absolute;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        border: none;
-        background: none;
-        color: #2563eb;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .register-btn {
-        width: 100%;
-        border: none;
-        border-radius: 10px;
-        padding: 14px;
-        margin-top: 25px;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
-        color: white;
-        font-size: 14px;
-        font-weight: 700;
-        transition: 0.3s;
-    }
-
-    .register-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
-    }
-
-    .login-link {
-        text-align: center;
-        font-size: 13px;
-        color: #8992a5;
-        margin-top: 22px;
-    }
-
-    .login-link a {
-        color: #2563eb;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .errorlist {
-        color: #dc3545;
-        font-size: 11px;
-        padding-left: 18px;
-        margin-top: 5px;
-    }
-
-    .alert {
-        font-size: 13px;
-        border-radius: 9px;
-    }
-
-    @media(max-width: 768px) {
-        .register-wrapper {
-            grid-template-columns: 1fr;
-        }
-
-        .register-sidebar {
-            padding: 35px 25px;
-        }
-
-        .register-sidebar h1 {
-            font-size: 27px;
-        }
-
-        .brand {
-            margin-bottom: 20px;
-        }
-
-        .register-content {
-            padding: 35px 25px;
-        }
-    }
-</style>
-
-</head>
-
-<body>
-
-<div class="register-wrapper">
-
-<div class="register-sidebar">
-
-    <div class="brand">🧸 BabySitterClub</div>
-
-    <h1>Care that feels like family.</h1>
-
-    <p>
-        Join BabySitterClub and discover trusted childcare
-        services designed around your family's needs.
-    </p>
-
-    <div class="feature">
-        ✓ Trusted childcare professionals<br>
-        ✓ Flexible booking options<br>
-        ✓ Simple and secure registration<br>
-        ✓ Care designed for your family
-    </div>
-
-</div>
-
-<div class="register-content">
-
-    <h2>Create Account</h2>
-
-    <p class="subtitle">
-        Fill in your details to get started.
-    </p>
-
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-success">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
-
-    <form method="POST">
-        {% csrf_token %}
-
-        <div class="section-title">Personal Information</div>
-
-        <div class="row g-3">
-
-            <div class="col-md-6">
-                <label class="form-label">First Name</label>
-                {{ form.first_name }}
-                {{ form.first_name.errors }}
-            </div>
-
-            <div class="col-md-6">
-                <label class="form-label">Last Name</label>
-                {{ form.last_name }}
-                {{ form.last_name.errors }}
-            </div>
-
-            <div class="col-md-6">
-                <label class="form-label">Email Address</label>
-                {{ form.email }}
-                {{ form.email.errors }}
-            </div>
-
-            <div class="col-md-6">
-                <label class="form-label">Mobile Number</label>
-                {{ form.phone }}
-                {{ form.phone.errors }}
-            </div>
-
-            <div class="col-12">
-                <label class="form-label">Full Address</label>
-                {{ form.address }}
-                {{ form.address.errors }}
-            </div>
-
-            <div class="col-md-4">
-                <label class="form-label">City</label>
-                {{ form.city }}
-                {{ form.city.errors }}
-            </div>
-
-            <div class="col-md-4">
-                <label class="form-label">State</label>
-                {{ form.state }}
-                {{ form.state.errors }}
-            </div>
-
-            <div class="col-md-4">
-                <label class="form-label">Pincode</label>
-                {{ form.pincode }}
-                {{ form.pincode.errors }}
-            </div>
-
-        </div>
-
-        <div class="section-title">Account Security</div>
-
-        <div class="row g-3">
-
-            <div class="col-md-6">
-                <label class="form-label">Password</label>
-
-                <div class="password-wrapper">
-                    {{ form.password }}
-                    <button type="button" class="toggle-password"
-                            onclick="togglePassword('id_password', this)">
-                        SHOW
-                    </button>
+{% block content %}
+<main class="auth-page auth-page-register">
+    <div class="auth-shell auth-shell-register shell">
+        <aside class="auth-story auth-story-register">
+            <a class="auth-back" href="{% url 'home' %}"><span aria-hidden="true">←</span> Back to home</a>
+            <div class="auth-story-content">
+                <span class="auth-pill"><span></span> A LITTLE HELP GOES A LONG WAY</span>
+                <h1>Care that feels<br>like <em>your people.</em></h1>
+                <p>Make a little more room for the moments that matter. We’re here to help you find support that feels right.</p>
+                <div class="story-points">
+                    <div><span aria-hidden="true">♡</span><p><strong>Made for your family</strong><small>Care that starts with what matters to you.</small></p></div>
+                    <div><span aria-hidden="true">✳</span><p><strong>A more human search</strong><small>Space to find the support that feels right.</small></p></div>
+                    <div><span aria-hidden="true">☼</span><p><strong>Here for the little things</strong><small>Because the little things are the big things.</small></p></div>
                 </div>
-
-                {{ form.password.errors }}
             </div>
-
-            <div class="col-md-6">
-                <label class="form-label">Confirm Password</label>
-
-                <div class="password-wrapper">
-                    {{ form.confirm_password }}
-                    <button type="button" class="toggle-password"
-                            onclick="togglePassword('id_confirm_password', this)">
-                        SHOW
-                    </button>
+            <span class="auth-story-foot">You bring the love. We’ll help with the rest. <span aria-hidden="true">♡</span></span>
+            <span class="auth-decoration auth-decoration-one" aria-hidden="true">✳</span>
+            <span class="auth-decoration auth-decoration-two" aria-hidden="true">✦</span>
+        </aside>
+        <section class="auth-form-panel register-form-panel">
+            <div class="auth-form-wrap register-form-wrap">
+                <div class="auth-form-heading">
+                    <span class="section-kicker"><span>LET’S GET TO KNOW YOU</span><i></i></span>
+                    <h2>Join the <em>club.</em></h2>
+                    <p>Your family’s next chapter starts here.</p>
                 </div>
-
-                {{ form.confirm_password.errors }}
+                {% if messages %}
+                    <div class="auth-messages" aria-live="polite">
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <form method="POST" class="auth-form register-form">
+                    {% csrf_token %}
+                    <div class="form-section-label"><span>01</span> THE BASICS</div>
+                    <div class="row g-3">
+                        <div class="col-sm-6 form-field">
+                            <label for="{{ form.first_name.id_for_label }}">First name</label>
+                            {{ form.first_name }}
+                            {{ form.first_name.errors }}
+                        </div>
+                        <div class="col-sm-6 form-field">
+                            <label for="{{ form.last_name.id_for_label }}">Last name</label>
+                            {{ form.last_name }}
+                            {{ form.last_name.errors }}
+                        </div>
+                        <div class="col-sm-6 form-field">
+                            <label for="{{ form.email.id_for_label }}">Email address</label>
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        </div>
+                        <div class="col-sm-6 form-field">
+                            <label for="{{ form.phone.id_for_label }}">Mobile number</label>
+                            {{ form.phone }}
+                            {{ form.phone.errors }}
+                        </div>
+                        <div class="col-12 form-field">
+                            <label for="{{ form.address.id_for_label }}">Street address</label>
+                            {{ form.address }}
+                            {{ form.address.errors }}
+                        </div>
+                        <div class="col-sm-4 form-field">
+                            <label for="{{ form.city.id_for_label }}">City</label>
+                            {{ form.city }}
+                            {{ form.city.errors }}
+                        </div>
+                        <div class="col-sm-4 form-field">
+                            <label for="{{ form.state.id_for_label }}">State</label>
+                            {{ form.state }}
+                            {{ form.state.errors }}
+                        </div>
+                        <div class="col-sm-4 form-field">
+                            <label for="{{ form.pincode.id_for_label }}">PIN code</label>
+                            {{ form.pincode }}
+                            {{ form.pincode.errors }}
+                        </div>
+                    </div>
+                    <div class="form-section-label security-label"><span>02</span> KEEP IT SECURE</div>
+                    <div class="row g-3">
+                        <div class="col-sm-6 form-field">
+                            <label for="{{ form.password.id_for_label }}">Create a password</label>
+                            <div class="password-field">
+                                {{ form.password }}
+                                <button class="password-toggle" type="button" data-password-toggle="{{ form.password.id_for_label }}" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            {{ form.password.errors }}
+                        </div>
+                        <div class="col-sm-6 form-field">
+                            <label for="{{ form.confirm_password.id_for_label }}">Confirm password</label>
+                            <div class="password-field">
+                                {{ form.confirm_password }}
+                                <button class="password-toggle" type="button" data-password-toggle="{{ form.confirm_password.id_for_label }}" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            {{ form.confirm_password.errors }}
+                        </div>
+                    </div>
+                    {{ form.non_field_errors }}
+                    <button class="button button-dark auth-submit" type="submit">Create my account <span aria-hidden="true">↗</span></button>
+                    <p class="form-terms">By joining, you’re taking the first step toward a little more support.</p>
+                </form>
+                <p class="auth-switch">Already part of the club? <a href="{% url 'customer_login' %}">Sign in <span aria-hidden="true">→</span></a></p>
             </div>
-
-        </div>
-
-        {{ form.non_field_errors }}
-
-        <button type="submit" class="register-btn">
-            CREATE MY ACCOUNT →
-        </button>
-
-    </form>
-
-    <div class="login-link">
-        Already have an account?
-        <a href="#">Login</a>
+            <span class="auth-form-decoration" aria-hidden="true">♡</span>
+        </section>
     </div>
-
-</div>
-
-</div>
-
-<script>     function togglePassword(fieldId, button) {         const field = document.getElementById(fieldId);          if (field.type === "password") {             field.type = "text";             button.textContent = "HIDE";         } else {             field.type = "password";             button.textContent = "SHOW";         }     } \</script>
-
-</body> </html>
+</main>
+{% endblock %}
